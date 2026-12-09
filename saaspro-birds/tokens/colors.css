@@ -1,0 +1,250 @@
+/* SaaS Pro Birds — color tokens */
+:root {
+  /* Brand core */
+  --brand-500: #00799B;
+  --brand-600: #006988;
+  --brand-700: #005973;
+  --brand-400: #4890AD;
+  --brand-300: #85B4C8;
+  --brand-100: #DFECF1;
+  --brand-050: #F0F6F9;
+
+  /* Blue secondary */
+  --blue-500: #4D84E4;
+  --blue-400: #77A3ED;
+  --blue-100: #DFE9FB;
+
+  /* Accents (chip colors from brand imagery) */
+  --accent-coral: #B8AD9F;
+  --accent-coral-soft: #F0EBE4;
+  --accent-green: #86CED1;
+  --accent-green-soft: #E3F3F3;
+  --accent-orange: #BB9311;
+  --accent-orange-soft: #F9F2DF;
+  --accent-purple: #40816D;
+  --accent-purple-soft: #E4EDEA;
+  --accent-teal: #9A8B4E;
+  --accent-teal-soft: #F3F0E1;
+
+  /* Semantic */
+  --success: #009563;
+  --success-soft: #DDF6E8;
+  --warning: #BB9311;
+  --warning-soft: #FCF3DE;
+  --danger: #EF4458;
+  --danger-soft: #FDE3E7;
+  --info: #4D84E4;
+  --info-soft: #DFE9FB;
+  --success-text: #007B51;
+  --warning-text: #8A6B00;
+  --danger-text: #C4283E;
+  --info-text: #0045B0;
+
+  /* Neutrals (warm, Feather Gray-tinted) */
+  --ink-900: #1C160D;
+  --ink-800: #2C2317;
+  --ink-700: #42392D;
+  --ink-600: #5C5347;
+  --ink-500: #726A5F;
+  --ink-400: #8F877B;
+  --ink-300: #C8C2BB;
+  --ink-200: #E2DFDB;
+  --ink-100: #F0EEEC;
+  --ink-050: #F8F7F5;
+  --white: #FFFFFF;
+  --ink-fixed: #1C160D; /* ink-900 that stays dark in the dark theme: text on a coral, green, orange or warning fill, and on a white chip */
+
+  /* Dark data-card palette */
+  --navy-900: #002873;
+  --navy-800: #083582;
+  --navy-700: #0045B0;
+  --navy-line: rgba(255,255,255,0.12);
+  --navy-text: rgba(255,255,255,0.92);
+  --navy-text-dim: rgba(255,255,255,0.55);
+
+  /* Gradients */
+  --grad-brand: linear-gradient(135deg, #00799B 0%, #006988 55%, #0045B0 100%); /* @kind color */
+  --grad-header: linear-gradient(90deg, #00799B 0%, #0045B0 100%); /* @kind color */
+  --grad-coral: linear-gradient(150deg, #CBC0B2 0%, #B8AD9F 60%, #C2B6A8 130%); /* @kind color */
+  --grad-green: linear-gradient(150deg, #99E2E5 0%, #86CED1 100%); /* @kind color */
+  --grad-orange: linear-gradient(150deg, #CEA631 0%, #BB9311 100%); /* @kind color */
+  --grad-purple: linear-gradient(150deg, #40816D 0%, #30725F 100%); /* @kind color */
+  --grad-navy: linear-gradient(165deg, #002873 0%, #001E61 100%); /* @kind color */
+  --grad-page: linear-gradient(180deg, #F7F4F0 0%, #FCFBFA 40%, #F8F6F3 100%); /* @kind color */
+
+  /* Semantic aliases */
+  --text-heading: var(--ink-900);
+  --text-body: var(--ink-600);
+  --text-muted: var(--ink-500);
+  --text-on-brand: #FFFFFF;
+  --text-on-coral: var(--ink-fixed);
+  --text-on-green: var(--ink-fixed);
+  --text-on-orange: var(--ink-fixed);
+  --text-on-purple: #FFFFFF;
+  --text-on-danger: #FFFFFF;
+  --text-on-inverse: #FFFFFF; /* text on --surface-inverse */
+  --surface-page: #F8F6F3;
+  --surface-card: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --surface-sunken: var(--ink-050);
+  --surface-control: #FFFFFF; /* text fields, selects, checkboxes, radios and the off switch */
+  --surface-inverse: var(--ink-900); /* the tooltip: the opposite of the page */
+  --surface-glass: rgba(255,255,255,0.65);
+  --glass-rgb: 255,255,255; /* @kind other */ /* the glass tint as r,g,b, for rgba(var(--glass-rgb), 0.72) */
+  --surface-dark: var(--navy-900);
+  --border-subtle: rgba(50,37,18,0.08);
+  --border-default: rgba(50,37,18,0.13);
+  --border-control: var(--ink-400);
+  --border-glass: rgba(255,255,255,0.55);
+  --focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--brand-600);
+}
+
+/* Keyboard focus: every control shows --focus-ring. Text fields and the slider thumb draw it themselves.
+   The transparent outline keeps a visible ring in forced-colors mode. */
+:where(a, button, summary, [tabindex], [role='button'], [role='tab'], [role='switch'], [role='checkbox'], [role='radio'], input[type='checkbox'], input[type='radio']):focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring) !important;
+}
+
+/* High-contrast (forced-colors) mode drops fills and shadows, so Checkbox, Switch and Slider redraw themselves in system colors. */
+@media (forced-colors: active) {
+  .sp-check, .sp-switch, .sp-switch-knob { forced-color-adjust: none; }
+  .sp-check { background: Canvas !important; border: 1.5px solid ButtonText !important; box-shadow: none !important; }
+  .sp-check[data-on] { background: Highlight !important; border-color: Highlight !important; }
+  .sp-check[data-on] svg { stroke: HighlightText; }
+  .sp-switch { background: Canvas !important; box-shadow: inset 0 0 0 1.5px ButtonText !important; }
+  .sp-switch[data-on] { background: Highlight !important; box-shadow: inset 0 0 0 1.5px Highlight !important; }
+  .sp-switch-knob { background: ButtonText !important; box-shadow: none !important; }
+  .sp-switch[data-on] .sp-switch-knob { background: HighlightText !important; }
+  .sp-check[data-focus], .sp-switch[data-focus] { outline: 2px solid CanvasText !important; }
+  .sp-slider { forced-color-adjust: none; background: linear-gradient(90deg, Highlight var(--sp-pct), Canvas var(--sp-pct)) !important; box-shadow: inset 0 0 0 1px ButtonText; }
+  .sp-slider::-webkit-slider-thumb { background: Canvas !important; border-color: ButtonText !important; box-shadow: none !important; }
+  .sp-slider::-moz-range-thumb { background: Canvas !important; border-color: ButtonText !important; box-shadow: none !important; }
+  .sp-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px Canvas, 0 0 0 4px CanvasText !important; }
+  .sp-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px Canvas, 0 0 0 4px CanvasText !important; }
+}
+
+/* Fills: flat by default. Gradients and glows are opt-in per region.
+   Add the data-gradients attribute to any wrapper (or to html) to switch them on inside it. */
+:root {
+  --fill-brand: var(--brand-500); /* @kind color */
+  --fill-header: var(--brand-500); /* @kind color */
+  --fill-coral: var(--accent-coral); /* @kind color */
+  --fill-green: var(--accent-green); /* @kind color */
+  --fill-orange: var(--accent-orange); /* @kind color */
+  --fill-purple: var(--accent-purple); /* @kind color */
+  --fill-navy: var(--navy-900); /* @kind color */
+  --fill-danger: #DC2F45; /* @kind color */
+  --glow-brand: 0 0 0 0 transparent; /* @kind shadow */
+  --glow-coral: 0 0 0 0 transparent; /* @kind shadow */
+  --glow-green: 0 0 0 0 transparent; /* @kind shadow */
+  --glow-orange: 0 0 0 0 transparent; /* @kind shadow */
+  --glow-purple: 0 0 0 0 transparent; /* @kind shadow */
+  --glow-navy: 0 0 0 0 transparent; /* @kind shadow */
+  --area-fill-top: 0.14; /* @kind other */
+  --area-fill-bottom: 0.14; /* @kind other */
+  --skeleton-fill: var(--ink-100); /* @kind color */
+  --skeleton-motion: sp-pulse 1.2s var(--ease-in-out) infinite; /* @kind other */
+}
+[data-gradients] {
+  --fill-brand: var(--grad-brand);
+  --fill-header: var(--grad-header);
+  --fill-coral: var(--grad-coral);
+  --fill-green: var(--grad-green);
+  --fill-orange: var(--grad-orange);
+  --fill-purple: var(--grad-purple);
+  --fill-navy: var(--grad-navy);
+  --glow-brand: var(--shadow-glow-brand);
+  --glow-coral: var(--shadow-glow-coral);
+  --glow-green: var(--shadow-glow-green);
+  --glow-orange: 0 8px 24px rgba(187,147,17,0.35);
+  --glow-purple: 0 8px 24px rgba(64,129,109,0.35);
+  --glow-navy: var(--shadow-md);
+  --area-fill-top: 0.35;
+  --area-fill-bottom: 0.02;
+  --skeleton-fill: linear-gradient(90deg, var(--ink-100) 25%, var(--ink-050) 50%, var(--ink-100) 75%);
+  --skeleton-motion: sp-shimmer 1.4s linear infinite;
+}
+
+/* v2 (style A): surfaces nested in a dark card, striped fills, and the control outline on navy. */
+:root {
+  --navy-text-muted: rgba(255,255,255,0.7); /* small text on nested navy; --navy-text-dim falls to 3.62:1 on navy-700 */
+  --surface-dark-raised: var(--navy-800); /* rows, lanes and the detail panel inside a dark card */
+  --surface-dark-tile: var(--navy-700); /* tiles and board cards inside a raised dark panel */
+  --border-control-dark: rgba(255,255,255,0.47); /* control outline on navy; 3:1 on navy-900, navy-800 and navy-700 */
+  --track-light: var(--ink-100);
+  --track-dark: rgba(255,255,255,0.14);
+  --stripe-brand: repeating-linear-gradient(-45deg, var(--brand-500) 0 5px, var(--brand-400) 5px 9px); /* @kind color */
+  --stripe-brand-dark: repeating-linear-gradient(-45deg, var(--brand-400) 0 5px, var(--brand-300) 5px 9px); /* @kind color */
+  --hatch-dark: repeating-linear-gradient(-45deg, rgba(255,255,255,0.06) 0 5px, transparent 5px 11px); /* @kind color */
+}
+
+/* Dark theme. Set data-theme="dark" on html, or on any wrapper to make only that region dark.
+   Only the tokens that carry a light surface, or text and lines drawn on one, change here.
+   Fills do not change: brand-500, brand-400, brand-300, brand-700, the blues, the accents, the status fills,
+   the navy card tones, the gradients over a fill and the text-on-* colors are the same in both themes.
+   The ink scale flips: --ink-900 is still the strongest text and --ink-050 the faintest fill. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Neutrals, flipped */
+  --ink-900: #F5F3F1;
+  --ink-800: #E8E4E0;
+  --ink-700: #D9D3CC;
+  --ink-600: #C3BDB4;
+  --ink-500: #A9A096;
+  --ink-400: #8E8579;
+  --ink-300: #61594E;
+  --ink-200: #494136;
+  --ink-100: #393127;
+  --ink-050: #2D251C;
+
+  /* Brand text and soft brand fills */
+  --brand-600: #92BFD3;
+  --brand-100: #183D4B;
+  --brand-050: #142E38;
+  --blue-100: #213250;
+
+  /* Soft fills become deep tints */
+  --accent-coral-soft: #393127;
+  --accent-green-soft: #1F3535;
+  --accent-orange-soft: #413410;
+  --accent-purple-soft: #192F28;
+  --accent-teal-soft: #35301C;
+  --success-soft: #0E3926;
+  --warning-soft: #3F3415;
+  --danger-soft: #512227;
+  --info-soft: #213250;
+
+  /* Status text becomes a light tint */
+  --success-text: #64D8A2;
+  --warning-text: #E8BF50;
+  --danger-text: #FD8A8F;
+  --info-text: #89B5FF;
+
+  /* Surfaces, borders, focus */
+  --grad-page: linear-gradient(180deg, #1C160F 0%, #130F09 40%, #16110B 100%);
+  --text-heading: var(--ink-900);
+  --text-body: var(--ink-600);
+  --text-muted: var(--ink-500);
+  --text-on-inverse: #1C160D;
+  --surface-page: #16110B;
+  --surface-card: #261F17;
+  --surface-raised: #322A20;
+  --surface-sunken: #1A150E;
+  --surface-control: #1D1710;
+  --surface-inverse: var(--ink-900);
+  --surface-glass: rgba(38,31,23,0.65);
+  --glass-rgb: 38,31,23;
+  --border-subtle: rgba(255,255,255,0.08);
+  --border-default: rgba(255,255,255,0.14);
+  --border-control: var(--ink-400);
+  --border-glass: rgba(255,255,255,0.12);
+  --focus-ring: 0 0 0 2px #16110B, 0 0 0 4px var(--brand-600);
+  --track-light: var(--ink-100);
+  --skeleton-fill: var(--ink-100);
+}
+[data-theme="dark"][data-gradients], [data-theme="dark"] [data-gradients], [data-gradients] [data-theme="dark"] {
+  --skeleton-fill: linear-gradient(90deg, var(--ink-100) 25%, var(--ink-050) 50%, var(--ink-100) 75%);
+}
